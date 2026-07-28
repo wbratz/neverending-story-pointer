@@ -1,46 +1,38 @@
-# Getting Started with Create React App
+# Neverending Story Pointer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A free planning-poker room for teams that need to move from private estimates
+to a useful conversation without turning the ceremony into the work.
 
-## Available Scripts
+[Open the application](https://neverendingstorypointer.com) ·
+[View the product case study](https://www.williambratz.com/projects)
 
-In the project directory, you can run:
+![A Neverending Story Pointer room with story details, a timer, estimation choices, a participant, sharing controls, and history.](https://www.williambratz.com/projects/neverending-story-pointer-800.webp)
 
-### `npm start`
+## What it does
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- Creates a shareable voting room without accounts or setup
+- Keeps estimates private until the facilitator reveals them
+- Synchronizes the active story, participant state, and timer
+- Preserves voting history for the current session
+- Supports deliberate reset and reveal controls
+- Works from a simple link on desktop or mobile
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Product decisions
 
-### `npm test`
+The application keeps facilitation intentionally narrow: one room, one story,
+one reveal. Participants should be able to join and vote immediately, while the
+facilitator retains enough control to guide the discussion.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Private voting helps prevent anchoring. Deliberate reveal turns the estimate
+spread into a prompt for conversation rather than a score to accept
+automatically.
 
-### `npm run build`
+## Implementation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The real-time experience uses a Blazor WebAssembly client and streamed updates
+to keep room state synchronized across participants. The application is
+delivered as a hosted web product so teams can use it without installing a
+client.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+This repository is the public project home. Product behavior and the live
+experience are available through the links above.
